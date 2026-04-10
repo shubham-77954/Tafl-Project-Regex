@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base styles ────────────────────────────────────────────── */
+:root {
+  --color-surface-50: #F2F2F7;
+  --color-surface-900: #1C1C1E;
+  --color-primary-500: #007AFF;
+  color-scheme: light dark;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar styling ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* ── React Flow custom styles ───────────────────────────────── */
+.react-flow__node {
+  cursor: grab;
+}
+
+.react-flow__node:active {
+  cursor: grabbing;
+}
+
+.react-flow__edge-path {
+  /* Let inline styles override, fallback to gray */
+  stroke: #C7C7CC;
+}
+
+.dark .react-flow__edge-path {
+  stroke: #8E8E93;
+}
+
+.react-flow__edge-text {
+  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.react-flow__edge-textbg {
+  fill: transparent !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
+
+.react-flow__controls-button {
+  border: none !important;
+}
+
+.dark .react-flow__controls-button {
+  background: #1e293b !important;
+  fill: #94a3b8 !important;
+}
+
+.dark .react-flow__controls-button:hover {
+  background: #334155 !important;
+}
+
+.dark .react-flow__minimap {
+  background: #1e293b !important;
+}
+
+/* ── Selection styles ───────────────────────────────────────── */
+::selection {
+  background: rgba(0, 122, 255, 0.3);
+  color: inherit;
+}
+
+/* ── Input range slider ─────────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #6366f1;
+  cursor: pointer;
+  border: 3px solid white;
+  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.3);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.dark input[type="range"]::-webkit-slider-thumb {
+  border-color: #1e293b;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #6366f1;
+  cursor: pointer;
+  border: 3px solid white;
+  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.3);
+}
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(99, 102, 241, 0);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ── Transition table styles ────────────────────────────────── */
+table {
+  border-spacing: 0;
+}
+
+th, td {
+  font-size: 0.8125rem;
+}
+
+/* ── Glass morphism utility ─────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ── ReactFlow dark mode node/edge fixes ────────────────────── */
+.dark .react-flow__node {
+  color: #f2f2f7;
+}
+
+.dark .react-flow__controls {
+  background: #2c2c2e !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
+}
+
+.dark .react-flow__controls-button {
+  background: #2c2c2e !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  fill: #a1a1aa !important;
+  color: #a1a1aa !important;
+}
+
+.dark .react-flow__controls-button:hover {
+  background: #3a3a3c !important;
+  fill: #f2f2f7 !important;
+}
+
+.react-flow__controls {
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12) !important;
+}
+
+.react-flow__minimap {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+/* Prevent ReactFlow background from bleeding into dark UI */
+.react-flow__renderer {
+  border-radius: inherit;
+}
+
+/* Edge label rendered by EdgeLabelRenderer sits inside .react-flow__edgelabel-renderer */
+.react-flow__edgelabel-renderer {
+  overflow: visible;
+}
